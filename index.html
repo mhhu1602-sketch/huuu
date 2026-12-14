@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حسين عبدالله علي | قصة حياتي</title>
+<meta name="description" content="قصة حياتي في أربع مدن — My life story in four cities">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Amiri:wght@400;700&family=Playfair+Display:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="prog" aria-hidden="true"></div>
+<div class="spot" aria-hidden="true"></div>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<button id="langBtn" class="lang" type="button" aria-label="Change language">EN</button>
+
+<header class="hero" id="top">
+  <div class="hero-photo"><img src="images/hero.jpg" alt="" width="2000" height="1334" fetchpriority="high"></div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-fx" id="heroFx" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <p class="eyebrow" data-i18n="heroEyebrow"></p>
+    <h1 data-i18n="heroName"></h1>
+    <p class="tagline" data-i18n="heroTag"></p>
+    <div class="journey" id="route"></div>
+    <a class="btn" href="#about" data-i18n="heroBtn"></a>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">⌄</div>
+</header>
+
+<main>
+  <section id="about" class="wrap reveal">
+    <h2 data-i18n="aboutTitle"></h2>
+    <p class="lead" data-i18n="aboutText"></p>
+  </section>
+
+  <section class="wrap wide reveal">
+    <div class="stats" id="stats">
+      <div><strong data-n="4">0</strong><span data-i18n="stat1"></span></div>
+      <div><strong data-n="4">0</strong><span data-i18n="stat2"></span></div>
+      <div><strong data-n="6">0</strong><span data-i18n="stat3"></span></div>
+      <div><strong>∞</strong><span data-i18n="stat4"></span></div>
+    </div>
+  </section>
+
+  <section id="chapters">
+    <div class="wrap wide">
+      <h2 data-i18n="chaptersTitle"></h2>
+      <p class="hint" data-i18n="chaptersHint"></p>
+    </div>
+    <div class="chaps" id="chapterGrid"></div>
+  </section>
+
+  <section id="father" class="wrap reveal">
+    <h2 data-i18n="fatherTitle"></h2>
+    <div class="person" style="--c:#e8b75a">
+      <div class="pics">
+        <figure class="polaroid p1"><img src="images/father-new.jpg" alt="" width="800" height="955" loading="lazy"></figure>
+        <figure class="polaroid p2"><img src="images/father.jpg" alt="" width="309" height="309" loading="lazy"></figure>
+      </div>
+      <div class="text" id="fatherText"></div>
+    </div>
+  </section>
+
+  <section id="mother" class="wrap reveal">
+    <h2 data-i18n="motherTitle"></h2>
+    <div class="panel floaty" id="motherPanel" style="--c:#ee8fa8" data-float="♥">
+      <div class="heart" aria-hidden="true">♥</div>
+      <div class="text" id="motherText"></div>
+    </div>
+  </section>
+
+  <section id="marriage" class="wrap reveal">
+    <h2 data-i18n="marriageTitle"></h2>
+    <div class="panel floaty" id="marriagePanel" style="--c:#ffd98a" data-float="✦">
+      <svg class="rings-svg" viewBox="0 0 160 90" aria-hidden="true">
+        <circle class="ring r1" cx="62" cy="48" r="30"/>
+        <circle class="ring r2" cx="98" cy="48" r="30"/>
+        <path class="gem" d="M80 8 l4 8 8 2 -6 6 2 9 -8 -5 -8 5 2 -9 -6 -6 8 -2z"/>
+      </svg>
+      <p class="date" data-i18n="marriageDate"></p>
+      <div class="text" id="marriageText"></div>
+    </div>
+  </section>
+
+  <section id="daughter" class="wrap reveal">
+    <h2 data-i18n="daughterTitle"></h2>
+    <div class="person floaty" id="daughterPanel" style="--c:#ffd36e" data-float="✿">
+      <div class="pics">
+        <figure class="polaroid p1 solo"><img src="images/daughter.jpg" alt="" width="800" height="1000" loading="lazy"></figure>
+        <div class="badge"><span data-i18n="ageLabel"></span><strong id="ageValue"></strong></div>
+      </div>
+      <div class="text" id="daughterText"></div>
+    </div>
+  </section>
+  <section id="album" class="wrap wide reveal">
+    <h2 data-i18n="albumTitle"></h2>
+    <div class="album" id="albumRow"></div>
+  </section>
+
+  <section id="me" class="wrap wide reveal">
+    <h2 data-i18n="meTitle"></h2>
+    <p class="lead" data-i18n="meLead"></p>
+    <div class="traits" id="traits"></div>
+  </section>
+
+  <section id="wish" class="wrap reveal">
+    <div class="wish">
+      <div class="wstars" aria-hidden="true"></div>
+      <h2 data-i18n="wishTitle"></h2>
+      <div class="text" id="wishText"></div>
+      <button id="amenBtn" class="amen" type="button" data-i18n="amen"></button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p data-i18n="footer"></p>
+</footer>
+
+<!-- Chapter overlay -->
+<div id="overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="ovTitle" hidden>
+  <button class="close" id="ovClose" type="button" aria-label="Close">✕</button>
+  <div class="ov-scene" id="ovScene"></div>
+  <div class="ov-title" id="ovHead"></div>
+  <div class="ov-main" id="ovMain"></div>
+  <div class="ov-nav">
+    <button type="button" id="ovPrev"></button>
+    <button type="button" id="ovNext"></button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
